@@ -48,3 +48,13 @@ Lives in `tcmha-core/includes/admin-brand.php` with `assets/css/admin.css` and `
 - **Sidebar groups:** Dashboard / content (Pages, Resources, Providers, Glossary, Polls, Meeting polls, Posts, Media, Comments) / design (Elementor, Templates, Appearance) / plugin tools (anything a plugin adds) / site management (Users, Plugins, Tools, Settings), with a divider between groups. New plugin menus land in the plugin tools group automatically.
 - **Dashboard:** a welcome box with quick links (only the ones the person can use) and a "Waiting for review" box listing pending pages, posts, resources, providers, and glossary words. WordPress news and Quick Draft are removed.
 - **Footer:** "Need help?" with the site's admin email. Change it with the `tcmha_admin_support_email` filter.
+
+## Organizer dashboard (/dashboard/)
+
+Lives in `tcmha-core/includes/dashboard.php` (framework, roles, routing), `templates/dashboard.php`, `assets/css/dashboard.css`, and `assets/js/dashboard.js`. Each tool has its own file; the first is `includes/dashboard-polls.php`.
+
+- **Who:** anyone with the `tcmha_use_dashboard` capability. Administrators and editors have it. For people who only run tools, add a user with the **Organizer (dashboard only)** role: they land on /dashboard/ after logging in, get no WordPress toolbar, and are sent back to the dashboard if they open WP admin (uploads, form actions, and Profile still work). Logged-out visitors are sent to the login page.
+- **Polls tool:** list of both poll types with status and answer counts, start a poll or a meeting poll, set it up, publish, copy the link, see answers, and run the same actions as WP admin (close, reopen, pick a time, email the tally or invites, download, delete answers, delete the poll). The forms are the same boxes as the WP admin screens and save through the same code.
+- **Poll capabilities:** both poll types use their own capabilities (`edit_tcmha_polls`, `publish_tcmha_polls`, ...), not the blog post ones. Organizers can see and edit every poll, not only their own.
+- **Adding a tool:** add an entry with the `tcmha_dashboard_tools` filter (keys documented on `tcmha_dashboard_tools()`). It gets /dashboard/<slug>/..., a home card, and a menu link.
+- **Setup runs once** per `TCMHA_DASHBOARD_SETUP_VERSION` (roles, capabilities, rewrite flush). Bump it when any of those change.

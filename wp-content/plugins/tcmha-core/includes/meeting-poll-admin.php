@@ -284,6 +284,9 @@ add_action(
  * @return string
  */
 function tcmha_poll_action_url( $action, $post_id, $args = array() ) {
+	if ( tcmha_dashboard_rendering() ) {
+		$args['from'] = 'dashboard'; // Come back to the organizer dashboard afterwards.
+	}
 	$url = add_query_arg(
 		array_merge(
 			array(
@@ -464,6 +467,10 @@ function tcmha_poll_admin_guard( $action ) {
  * @param string $notice  Message.
  */
 function tcmha_poll_admin_back( $post_id, $notice ) {
+	if ( tcmha_dashboard_returning() ) {
+		wp_safe_redirect( tcmha_dashboard_url( 'polls/answers/' . $post_id, array( 'tcmha_poll_notice' => rawurlencode( $notice ) ) ) );
+		exit;
+	}
 	wp_safe_redirect(
 		add_query_arg(
 			array(
@@ -688,7 +695,7 @@ add_action(
 				array(
 					'methods'             => WP_REST_Server::READABLE,
 					'permission_callback' => static function () {
-						return current_user_can( 'edit_posts' );
+						return current_user_can( get_post_type_object( 'tcmha_poll' )->cap->edit_posts );
 					},
 					'callback'            => static function () {
 						$ids = get_posts(
@@ -713,7 +720,7 @@ add_action(
 					'methods'             => WP_REST_Server::CREATABLE,
 					'args'                => $settings_args,
 					'permission_callback' => static function () {
-						return current_user_can( 'publish_posts' );
+						return current_user_can( get_post_type_object( 'tcmha_poll' )->cap->publish_posts );
 					},
 					'callback'            => static function ( WP_REST_Request $request ) use ( $save ) {
 						$post_id = wp_insert_post(
