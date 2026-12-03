@@ -61,7 +61,7 @@ function tcmha_survey_register() {
 				'slug'       => 'poll',
 				'with_front' => false,
 			),
-			'capability_type'     => 'post',
+			'capability_type'     => array( 'tcmha_poll', 'tcmha_polls' ), // Shared by both poll types. See tcmha_poll_caps().
 			'map_meta_cap'        => true,
 		)
 	);

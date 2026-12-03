@@ -67,37 +67,42 @@ add_action(
 		wp_enqueue_media();
 		wp_enqueue_style( 'tcmha-survey-admin', TCMHA_CORE_URL . 'assets/css/survey-admin.css', array(), TCMHA_CORE_VERSION );
 		wp_enqueue_script( 'tcmha-survey-admin', TCMHA_CORE_URL . 'assets/js/survey-admin.js', array( 'media-editor' ), TCMHA_CORE_VERSION, true );
-		wp_localize_script(
-			'tcmha-survey-admin',
-			'tcmhaSurveyAdmin',
-			array(
-				'pickImage'      => __( 'Choose a picture', 'tcmha' ),
-				'pickFile'       => __( 'Choose a file', 'tcmha' ),
-				'pickFiles'      => __( 'Choose files', 'tcmha' ),
-				'use'            => __( 'Use this', 'tcmha' ),
-				'changeImage'    => __( 'Change picture', 'tcmha' ),
-				'addImage'       => __( 'Add picture', 'tcmha' ),
-				'changeFile'     => __( 'Change file', 'tcmha' ),
-				'addFile'        => __( 'Add file', 'tcmha' ),
-				'remove'         => __( 'Remove', 'tcmha' ),
-				'noAlt'          => __( 'No description yet. Click "Change picture" and fill in "Alternative Text" so screen reader users know what it shows.', 'tcmha' ),
-				'removeQuestion' => __( 'Remove this question? Answers to it will no longer show.', 'tcmha' ),
-				'movedUp'        => __( 'Moved up.', 'tcmha' ),
-				'movedDown'      => __( 'Moved down.', 'tcmha' ),
-				'removed'        => __( 'Removed.', 'tcmha' ),
-				'added'          => __( 'Added.', 'tcmha' ),
-				'noText'         => __( '(no question yet)', 'tcmha' ),
-				'typeSingle'     => __( 'Pick one', 'tcmha' ),
-				'typeMultiple'   => __( 'Pick one or more', 'tcmha' ),
-				'typeText'       => __( 'Written answer', 'tcmha' ),
-				'oneChoice'      => __( '1 choice', 'tcmha' ),
-				'choices'        => __( '%d choices', 'tcmha' ), // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
-				'requiredShort'  => __( 'required', 'tcmha' ),
-				'movedTo'        => __( 'Moved. Now question %1$d of %2$d.', 'tcmha' ), // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
-			)
-		);
+		wp_localize_script( 'tcmha-survey-admin', 'tcmhaSurveyAdmin', tcmha_survey_admin_strings() );
 	}
 );
+
+/**
+ * Words used by the question builder script (also used by the organizer dashboard).
+ *
+ * @return array<string, string>
+ */
+function tcmha_survey_admin_strings() {
+	return array(
+		'pickImage'      => __( 'Choose a picture', 'tcmha' ),
+		'pickFile'       => __( 'Choose a file', 'tcmha' ),
+		'pickFiles'      => __( 'Choose files', 'tcmha' ),
+		'use'            => __( 'Use this', 'tcmha' ),
+		'changeImage'    => __( 'Change picture', 'tcmha' ),
+		'addImage'       => __( 'Add picture', 'tcmha' ),
+		'changeFile'     => __( 'Change file', 'tcmha' ),
+		'addFile'        => __( 'Add file', 'tcmha' ),
+		'remove'         => __( 'Remove', 'tcmha' ),
+		'noAlt'          => __( 'No description yet. Click "Change picture" and fill in "Alternative Text" so screen reader users know what it shows.', 'tcmha' ),
+		'removeQuestion' => __( 'Remove this question? Answers to it will no longer show.', 'tcmha' ),
+		'movedUp'        => __( 'Moved up.', 'tcmha' ),
+		'movedDown'      => __( 'Moved down.', 'tcmha' ),
+		'removed'        => __( 'Removed.', 'tcmha' ),
+		'added'          => __( 'Added.', 'tcmha' ),
+		'noText'         => __( '(no question yet)', 'tcmha' ),
+		'typeSingle'     => __( 'Pick one', 'tcmha' ),
+		'typeMultiple'   => __( 'Pick one or more', 'tcmha' ),
+		'typeText'       => __( 'Written answer', 'tcmha' ),
+		'oneChoice'      => __( '1 choice', 'tcmha' ),
+		'choices'        => __( '%d choices', 'tcmha' ), // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
+		'requiredShort'  => __( 'required', 'tcmha' ),
+		'movedTo'        => __( 'Moved. Now question %1$d of %2$d.', 'tcmha' ), // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
+	);
+}
 
 /**
  * "How it works" side box.
@@ -467,13 +472,14 @@ add_action(
  * @return string
  */
 function tcmha_survey_action_url( $action, $post_id ) {
-	$url = add_query_arg(
-		array(
-			'action' => 'tcmha_survey_' . $action,
-			'post'   => $post_id,
-		),
-		admin_url( 'admin-post.php' )
+	$args = array(
+		'action' => 'tcmha_survey_' . $action,
+		'post'   => $post_id,
 	);
+	if ( tcmha_dashboard_rendering() ) {
+		$args['from'] = 'dashboard'; // Come back to the organizer dashboard afterwards.
+	}
+	$url = add_query_arg( $args, admin_url( 'admin-post.php' ) );
 	return wp_nonce_url( $url, 'tcmha_survey_' . $action . '_' . $post_id );
 }
 
@@ -659,6 +665,10 @@ function tcmha_survey_admin_guard( $action ) {
  * @param string $notice  Message.
  */
 function tcmha_survey_admin_back( $post_id, $notice ) {
+	if ( tcmha_dashboard_returning() ) {
+		wp_safe_redirect( tcmha_dashboard_url( 'polls/answers/' . $post_id, array( 'tcmha_survey_notice' => rawurlencode( $notice ) ) ) );
+		exit;
+	}
 	wp_safe_redirect(
 		add_query_arg(
 			array(
@@ -864,7 +874,7 @@ add_action(
 				array(
 					'methods'             => WP_REST_Server::READABLE,
 					'permission_callback' => static function () {
-						return current_user_can( 'edit_posts' );
+						return current_user_can( get_post_type_object( 'tcmha_survey' )->cap->edit_posts );
 					},
 					'callback'            => static function () {
 						$ids = get_posts(
@@ -889,7 +899,7 @@ add_action(
 					'methods'             => WP_REST_Server::CREATABLE,
 					'args'                => $args,
 					'permission_callback' => static function () {
-						return current_user_can( 'publish_posts' );
+						return current_user_can( get_post_type_object( 'tcmha_survey' )->cap->publish_posts );
 					},
 					'callback'            => static function ( WP_REST_Request $request ) use ( $save ) {
 						$post_id = wp_insert_post(
