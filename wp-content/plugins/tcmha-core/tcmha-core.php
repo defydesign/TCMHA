@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       TCMHA Core
  * Description:       Content model, shared taxonomy, persistent crisis actions, meeting polls, general polls with pictures, an organizer dashboard, and a branded admin for the Teller County Mental Health Alliance site.
- * Version:           0.7.0
+ * Version:           0.8.0
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Storiline LLC
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TCMHA_CORE_VERSION', '0.7.0' );
+define( 'TCMHA_CORE_VERSION', '0.8.0' );
 define( 'TCMHA_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TCMHA_CORE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -21,6 +21,7 @@ require_once TCMHA_CORE_DIR . 'includes/dashboard.php';
 require_once TCMHA_CORE_DIR . 'includes/content-types.php';
 require_once TCMHA_CORE_DIR . 'includes/taxonomies.php';
 require_once TCMHA_CORE_DIR . 'includes/crisis-bar.php';
+require_once TCMHA_CORE_DIR . 'includes/site-parts.php';
 require_once TCMHA_CORE_DIR . 'includes/visitor-gate.php';
 require_once TCMHA_CORE_DIR . 'includes/meeting-poll.php';
 require_once TCMHA_CORE_DIR . 'includes/meeting-poll-admin.php';
