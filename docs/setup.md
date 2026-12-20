@@ -58,3 +58,31 @@ Lives in `tcmha-core/includes/dashboard.php` (framework, roles, routing), `templ
 - **Poll capabilities:** both poll types use their own capabilities (`edit_tcmha_polls`, `publish_tcmha_polls`, ...), not the blog post ones. Organizers can see and edit every poll, not only their own.
 - **Adding a tool:** add an entry with the `tcmha_dashboard_tools` filter (keys documented on `tcmha_dashboard_tools()`). It gets /dashboard/<slug>/..., a home card, and a menu link.
 - **Setup runs once** per `TCMHA_DASHBOARD_SETUP_VERSION` (roles, capabilities, rewrite flush). Bump it when any of those change.
+
+## Site templates (Elementor Theme Builder)
+
+Built December 20, 2026 on Dev through the Elementor MCP, with Atomic (V4) elements and the `tcmha-` global classes and variables only. Find them under **Templates > Theme Builder**.
+
+| Template | ID | Shows on |
+| --- | --- | --- |
+| TCMHA Header | 91 | Every page except Canvas pages |
+| TCMHA Footer | 92 | Every page except Canvas pages |
+| TCMHA Page | 103 | All pages except 41, 50, 76 (Canvas): title band + page content |
+| TCMHA News post | 104 | Posts: title, date, body, "More news" (3 newest, not this one) |
+| TCMHA Resource | 105 | Resources: title, summary, body, "More to read" |
+| TCMHA Organization profile (Provider) | 106 | Providers: title, summary, "Last checked", body, crisis box, back link. Switch its condition to Organization when the new content types land. |
+| TCMHA Glossary term | 107 | Glossary words |
+| TCMHA Listing (all archives) | 108 | Every archive: News, Resources, Providers, Glossary, and tag pages (title + tag description as the intro + 12 cards + Previous/Next) |
+| TCMHA Search results | 109 | Search results |
+| TCMHA Page not found | 110 | 404 |
+
+New global classes: `tcmha-nav-link`, `tcmha-footer-link`, `tcmha-footer-heading`, `tcmha-page-header`, `tcmha-stack`, `tcmha-crisis-numbers`.
+
+Rules that came out of building these:
+
+- **Crisis numbers:** never type them. Add an Atomic Paragraph (tag `span`), set its text to the **Shortcode** dynamic tag with `[tcmha_crisis_numbers]`, and give it the `tcmha-crisis-numbers` class. The list comes from `tcmha_crisis_actions()` in TCMHA Core, the same source as the crisis bar.
+- **Landmarks:** Elementor already wraps the header and footer in `<header>` and `<footer>`, so their inner containers use `div`. Each single, archive, search, and 404 template's outer container uses `main`. Only the header menu is a `nav`.
+- **Skip link:** TCMHA Core prints "Skip to main content" before the crisis bar and its target right after the header.
+- **Menu:** the header menu is five Atomic buttons (no WordPress menu, no script). On phones it wraps onto two lines. Change links in the header template.
+- **Pages that need their own design** (for example Home): either use the Elementor Canvas or Full Width layout, or add `exclude/singular/page/<id>` to the TCMHA Page template's conditions.
+- Elementor's signed preview links can show an older copy of a page's content. Check pages logged in.
