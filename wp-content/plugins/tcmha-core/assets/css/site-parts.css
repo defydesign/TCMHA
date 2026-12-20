@@ -24,8 +24,13 @@
 	outline: none;
 }
 
-/* Crisis numbers list from [tcmha_crisis_numbers]. Inherits text color from its container. */
-.tcmha-crisis-list {
+/*
+ * Crisis numbers list from [tcmha_crisis_numbers]. Inherits text color from its container.
+ * Elementor strips the list's own class when it prints the shortcode through a dynamic tag,
+ * so the element that holds it gets the global class tcmha-crisis-numbers.
+ */
+.tcmha-crisis-list,
+.tcmha-crisis-numbers ul {
 	display: flex;
 	flex-direction: column;
 	gap: 0.25rem;
@@ -34,7 +39,8 @@
 	list-style: none;
 }
 
-.tcmha-crisis-list a {
+.tcmha-crisis-list a,
+.tcmha-crisis-numbers ul a {
 	display: inline-flex;
 	align-items: center;
 	min-height: var(--tcmha-target-min, 44px);
