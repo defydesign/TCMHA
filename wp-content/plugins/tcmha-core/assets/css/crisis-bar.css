@@ -1,8 +1,11 @@
 /* Persistent crisis bar. Colors come from theme tokens, with safe fallbacks. */
 
-/* Keep focused or linked-to content from hiding under the sticky bar (WCAG 2.4.11). */
+/*
+ * Keep focused or linked-to content from hiding under the sticky bar (WCAG 2.4.11).
+ * crisis-bar.js sets --tcmha-crisis-bar-offset to the bar's real height (plus the admin bar).
+ */
 html {
-	scroll-padding-top: 5.5rem;
+	scroll-padding-top: calc(var(--tcmha-crisis-bar-offset, 4.5rem) + 1rem);
 }
 
 .tcmha-crisis-bar {
@@ -48,8 +51,12 @@ html {
 	list-style: none;
 }
 
-/* On small screens, show the Get Help Now button and 988 only; the Get Help page lists every option. */
-@media (max-width: 600px) {
+/*
+ * Below the width where every action fits on one line (including desktop at 200% zoom), show
+ * the Get Help Now button and 988 only, so the bar stays one line and covers little of the page.
+ * The Get Help Now page and the footer list every option.
+ */
+@media (max-width: 1100px) {
 	.tcmha-crisis-bar__actions li:not(:nth-child(2)) {
 		display: none;
 	}

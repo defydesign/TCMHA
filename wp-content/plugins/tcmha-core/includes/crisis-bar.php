@@ -44,6 +44,7 @@ add_action(
 	'wp_enqueue_scripts',
 	static function () {
 		wp_enqueue_style( 'tcmha-crisis-bar', TCMHA_CORE_URL . 'assets/css/crisis-bar.css', array(), TCMHA_CORE_VERSION );
+		wp_enqueue_script( 'tcmha-crisis-bar', TCMHA_CORE_URL . 'assets/js/crisis-bar.js', array(), TCMHA_CORE_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 );
 
