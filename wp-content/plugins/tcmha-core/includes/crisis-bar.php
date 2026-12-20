@@ -32,6 +32,10 @@ function tcmha_crisis_actions() {
 				'label' => __( 'Colorado Crisis Services 844-493-8255', 'tcmha' ),
 				'href'  => 'tel:+18444938255',
 			),
+			array(
+				'label' => __( 'Text TALK to 38255', 'tcmha' ),
+				'href'  => 'sms:38255?&body=TALK',
+			),
 		)
 	);
 }

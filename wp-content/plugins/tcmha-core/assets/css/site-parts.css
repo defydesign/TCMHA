@@ -1,0 +1,45 @@
+/* Skip link and helpers for the Theme Builder header, footer, and templates. */
+
+.tcmha-skip-link {
+	position: absolute;
+	top: 0.5rem;
+	left: 0.5rem;
+	z-index: 10000;
+	padding: 0.75rem 1.25rem;
+	border-radius: var(--tcmha-radius-pill, 999px);
+	background: var(--tcmha-color-surface, #fff);
+	color: var(--tcmha-color-primary, #625778);
+	font-weight: 700;
+	text-decoration: underline;
+	transform: translateY(-200%);
+}
+
+.tcmha-skip-link:focus {
+	transform: none;
+	outline: 3px solid var(--tcmha-color-focus, #1a5fb4);
+	outline-offset: 2px;
+}
+
+.tcmha-skip-target:focus {
+	outline: none;
+}
+
+/* Crisis numbers list from [tcmha_crisis_numbers]. Inherits text color from its container. */
+.tcmha-crisis-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.tcmha-crisis-list a {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--tcmha-target-min, 44px);
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
