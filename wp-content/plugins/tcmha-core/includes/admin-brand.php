@@ -171,8 +171,10 @@ function tcmha_admin_menu_priorities() {
 		'dashboard' => array( 'index.php' ),
 		'content'   => array(
 			'edit.php?post_type=page',
+			'edit.php?post_type=tcmha_organization',
+			'edit.php?post_type=tcmha_service',
+			'edit.php?post_type=tcmha_event',
 			'edit.php?post_type=tcmha_resource',
-			'edit.php?post_type=tcmha_provider',
 			'edit.php?post_type=tcmha_glossary',
 			'edit.php?post_type=tcmha_survey',
 			'edit.php?post_type=tcmha_poll',
@@ -377,12 +379,14 @@ add_action(
 function tcmha_admin_quick_links() {
 	$links = array();
 	$types = array(
-		'page'           => __( 'Add a page', 'tcmha' ),
-		'tcmha_resource' => __( 'Add a resource', 'tcmha' ),
-		'tcmha_provider' => __( 'Add a provider', 'tcmha' ),
-		'tcmha_glossary' => __( 'Add a glossary word', 'tcmha' ),
-		'tcmha_survey'   => __( 'Start a poll', 'tcmha' ),
-		'tcmha_poll'     => __( 'Start a meeting poll', 'tcmha' ),
+		'page'               => __( 'Add a page', 'tcmha' ),
+		'tcmha_organization' => __( 'Add an organization', 'tcmha' ),
+		'tcmha_service'      => __( 'Add a service', 'tcmha' ),
+		'tcmha_event'        => __( 'Add an event', 'tcmha' ),
+		'tcmha_resource'     => __( 'Add a Learn item', 'tcmha' ),
+		'tcmha_glossary'     => __( 'Add a glossary word', 'tcmha' ),
+		'tcmha_survey'       => __( 'Start a poll', 'tcmha' ),
+		'tcmha_poll'         => __( 'Start a meeting poll', 'tcmha' ),
 	);
 	foreach ( $types as $type => $label ) {
 		$obj = get_post_type_object( $type );
@@ -441,7 +445,7 @@ function tcmha_admin_welcome_widget() {
  * @return string[]
  */
 function tcmha_admin_review_types() {
-	return apply_filters( 'tcmha_admin_review_types', array( 'page', 'post', 'tcmha_resource', 'tcmha_provider', 'tcmha_glossary' ) );
+	return apply_filters( 'tcmha_admin_review_types', array( 'page', 'post', 'tcmha_organization', 'tcmha_service', 'tcmha_location', 'tcmha_event', 'tcmha_resource', 'tcmha_glossary', 'tcmha_correction' ) );
 }
 
 function tcmha_admin_waiting_widget() {
