@@ -45,8 +45,8 @@ Lives in `tcmha-core/includes/admin-brand.php` with `assets/css/admin.css` and `
 - **Colors:** a "TCMHA" admin color scheme (light lavender menu, purple toolbar). It is the default for anyone still on WordPress's default scheme; people can pick another under Profile.
 - **Buttons and fields:** WordPress buttons are pills that match the site's `tcmha-btn-primary` and `tcmha-btn-outline`. Focus rings use `color-focus` (#1A5FB4).
 - **Simple admin:** on by default for everyone who is not an administrator. Hides Comments, Tools, Templates, Appearance, Plugins, Users, Settings, Elementor settings, and update notices. Administrators can preview it under Profile > Simple admin. Hiding a menu does not change what anyone is allowed to do.
-- **Sidebar groups:** Dashboard / content (Pages, Resources, Providers, Glossary, Polls, Meeting polls, Posts, Media, Comments) / design (Elementor, Templates, Appearance) / plugin tools (anything a plugin adds) / site management (Users, Plugins, Tools, Settings), with a divider between groups. New plugin menus land in the plugin tools group automatically.
-- **Dashboard:** a welcome box with quick links (only the ones the person can use) and a "Waiting for review" box listing pending pages, posts, resources, providers, and glossary words. WordPress news and Quick Draft are removed.
+- **Sidebar groups:** Dashboard / content (Pages, Organizations, Services, Events, Learn items, Glossary, Polls, Meeting polls, Posts, Media, Comments) / design (Elementor, Templates, Appearance) / plugin tools (anything a plugin adds) / site management (Users, Plugins, Tools, Settings), with a divider between groups. New plugin menus land in the plugin tools group automatically.
+- **Dashboard:** a welcome box with quick links (only the ones the person can use) and a "Waiting for review" box listing pending items of every content type. WordPress news and Quick Draft are removed.
 - **Footer:** "Need help?" with the site's admin email. Change it with the `tcmha_admin_support_email` filter.
 
 ## Organizer dashboard (/dashboard/)
@@ -59,6 +59,22 @@ Lives in `tcmha-core/includes/dashboard.php` (framework, roles, routing), `templ
 - **Adding a tool:** add an entry with the `tcmha_dashboard_tools` filter (keys documented on `tcmha_dashboard_tools()`). It gets /dashboard/<slug>/..., a home card, and a menu link.
 - **Setup runs once** per `TCMHA_DASHBOARD_SETUP_VERSION` (roles, capabilities, rewrite flush). Bump it when any of those change.
 
+## Content types, fields, and tags
+
+Lives in `tcmha-core/includes/`: `content-types.php`, `fields.php`, `taxonomies.php`, and `content-setup.php` (starter tags, runs once per `TCMHA_CONTENT_SETUP_VERSION`).
+
+- **Organization** (`tcmha_organization`, /find-help/name/), **Service**, and **Location** are linked. Services and locations have no page of their own; their links go to the organization. **Event**, **Learn item** (`tcmha_resource`), and **Glossary** are public too. **Correction** is private.
+- **Linking fields:** a service has `tcmha_organization` (one id) and `tcmha_locations` (one meta row per id). A location has `tcmha_organization`.
+- **Private fields** have keys that start with `_tcmha_` (member contacts, owner, review date, import notes). They are not in the REST API and Elementor doesn't offer them as dynamic content. Never print them on a public page.
+- **Tags:** the nine shared sets, plus Insurance accepted and Specialties on services. **Collections** are staff only: never shown, and hidden from public REST output.
+
+## Importing records from the old site
+
+`tools/import-records.py` sends converted records to the site as drafts. Administrators only, and it stops working at launch (when the visitor gate turns off). **Never commit the records file: this repository is public and the file holds contact names.**
+
+- Running it again updates records by key. Anything staff have edited, published, or trashed is left alone.
+- `--undo` says what would be removed; `--undo --confirm` removes that batch's untouched drafts, pictures, and tags for good.
+
 ## Site templates (Elementor Theme Builder)
 
 Built December 20, 2026 on Dev through the Elementor MCP, with Atomic (V4) elements and the `tcmha-` global classes and variables only. Find them under **Templates > Theme Builder**.
@@ -70,9 +86,9 @@ Built December 20, 2026 on Dev through the Elementor MCP, with Atomic (V4) eleme
 | TCMHA Page | 103 | All pages except 41, 50, 76 (Canvas): title band + page content |
 | TCMHA News post | 104 | Posts: title, date, body, "More news" (3 newest, not this one) |
 | TCMHA Resource | 105 | Resources: title, summary, body, "More to read" |
-| TCMHA Organization profile (Provider) | 106 | Providers: title, summary, "Last checked", body, crisis box, back link. Switch its condition to Organization when the new content types land. |
+| TCMHA Organization profile | 106 | Organizations: title, summary, "Last checked", body, crisis box, back link |
 | TCMHA Glossary term | 107 | Glossary words |
-| TCMHA Listing (all archives) | 108 | Every archive: News, Resources, Providers, Glossary, and tag pages (title + tag description as the intro + 12 cards + Previous/Next) |
+| TCMHA Listing (all archives) | 108 | Every archive: News, Learn items, Glossary, and tag pages (title + tag description as the intro + 12 cards + Previous/Next) |
 | TCMHA Search results | 109 | Search results |
 | TCMHA Page not found | 110 | 404 |
 
